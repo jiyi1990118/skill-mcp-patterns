@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          registry-url: https://registry.npmjs.org/
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          head -6 SKILL.md | grep -q "^name:" && echo "✓ name field" || echo "✗ missing name"
+          head -6 SKILL.md | grep -q "^version:" && echo "✓ version field" || echo "✗ missing version"
+
+      - name: Verify all modules exist
+        run: |
+          for i in $(seq -w 1 13); do
+            [ -f "modules/${i}-"*.md ] && echo "✓ module $i" || echo "✗ module $i missing"
+          done
+
+      - name: Publish dry run
+        run: npm publish --dry-run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

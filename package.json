@@ -1,0 +1,60 @@
+{
+  "name": "@npm_xiyuan/skill-mcp-patterns",
+  "version": "1.3.0",
+  "description": "Production-ready MCP server patterns and best practices — Zod schemas, tool annotations, output schemas, parallel processing, multi-layer caching, retry logic, rate limiting, RFC 7807 errors, STDIO/HTTP/Edge deployment, OAuth 2.1, and full production checklists. 13 modules covering design → build → optimize → deploy.",
+  "main": "SKILL.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiyi1990118/skill-mcp-patterns.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jiyi1990118/skill-mcp-patterns/issues"
+  },
+  "homepage": "https://github.com/jiyi1990118/skill-mcp-patterns#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "bump": "bash scripts/bump-version.sh",
+    "bump:patch": "bash scripts/bump-version.sh patch",
+    "bump:minor": "bash scripts/bump-version.sh minor",
+    "bump:major": "bash scripts/bump-version.sh major"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mcp-patterns",
+    "mcp-best-practices",
+    "mcp-production",
+    "mcp-guide",
+    "mcp-typescript",
+    "mcp-optimization",
+    "claude-mcp",
+    "claude-code",
+    "skill",
+    "zod",
+    "tool-annotations",
+    "streamable-http"
+  ],
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "CLAUDE.md",
+    "README.md",
+    "README.zh.md",
+    "modules/",
+    "scripts/",
+    "src/",
+    ".github/"
+  ],
+  "devDependencies": {
+    "vitest": "^4.1.8"
+  }
+}
